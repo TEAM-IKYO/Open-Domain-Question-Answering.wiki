@@ -2,9 +2,12 @@
 [Home](Home)
 
 ## 📚 Records  
-[Data Processing](Data_Processing)  
+### Retrieval
 [Elastic Search For Beginners](Elastic_Search_For_Beginners)  
+### Reader
 [Conv1d Model](Conv1d_Model)  
+### etc
+[Data Processing](Data_Processing)  
 
 ## 👩‍👦‍👦 Peer Session
 
