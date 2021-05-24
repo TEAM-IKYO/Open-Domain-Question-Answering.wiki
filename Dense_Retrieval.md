@@ -152,7 +152,6 @@ q_model = DPRQuestionEncoder.from_pretrained('facebook/dpr-question_encoder-sing
 
 <img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/retrieval_model_result.png">
 
-
 ## 4️⃣ Elastic search + Dense Retrieval
 
 ### 1. why
@@ -162,3 +161,106 @@ q_model = DPRQuestionEncoder.from_pretrained('facebook/dpr-question_encoder-sing
 - Elastic Search를 통해 score가 가장 높은 20개의 context를 고른 후 dense retrieval를 통해 20개의 context 중 좀 더 유사도가 높은 context를 찾는 방식
 
   How to use Elastic Search  : [**Elastic Search for Beginners**](https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/TEAM-IKYO-BOOK/Elastic%20Search%20for%20Beginners.md)
+
+- 따라서 dataset의 1개의 question 마다 elastic search에서 찾은 20개의 context들을 pair로 묶어서 dataset을 다시 만들었다.
+
+### 2. code
+
+**mk_retrieval_dataset.py**
+```python
+def mk_new_file(mode, files, top_k, es, index_name):
+    if mode == 'test':
+        new_files = {'id':[], 'question':[], 'top_k':[]}
+        for file in files:
+            question_text = file['question']
+            
+            top_list = elastic_retrieval(es, index_name, question_text, top_k)
+            top_list = [text for text, score in top_list]
+
+            new_files['id'].append(file['id'])
+            new_files['question'].append(question_text)
+            new_files['top_k'].append(top_list)
+        return new_files
+    
+    else:
+        new_files = {'context':[], 'id':[], 'question':[], 'top_k':[], 'answer_idx':[], 'answer':[], 'start_idx':[]}
+        for file in files:
+            start_ids = file["answers"]["answer_start"][0]
+            
+            before = file["context"][:start_ids]
+            after = file["context"][start_ids:]
+            
+            process_before = preprocess(before)
+            process_after = preprocess(after)
+            new_context = process_before + process_after
+            
+            start_idx = start_ids - len(before) + len(process_before)
+
+            question_text = file['question']
+            top_list = elastic_retrieval(es, index_name, question_text, top_k)
+            top_list = [text for text, score in top_list]
+            
+            if not new_context in top_list:
+                top_list = top_list[:-1] + [new_context]
+                answer_idx = top_k-1
+            else:
+                answer_idx = top_list.index(new_context)
+
+            answer = file['answers']['text'][0]
+
+            new_files['context'].append(new_context)
+            new_files['id'].append(file['id'])
+            new_files['question'].append(question_text)
+            new_files['top_k'].append(top_list)
+            new_files['answer_idx'].append(answer_idx)
+            new_files['answer'].append(answer)
+            new_files['start_idx'].append(start_idx)
+        return new_files
+```
+
+```python
+def main(args):
+    train_file = load_from_disk("../data/train_dataset")["train"]
+    validation_file = load_from_disk("../data/train_dataset")["validation"]
+    test_file = load_from_disk("../data/test_dataset")["validation"]
+    
+    es = elastic_setting(args.index_name)
+
+    print('wait...', end='\r')
+    new_train_file =  mk_new_file('train', train_file, args.top_k, es, args.index_name)
+    print('make train dataset!!')
+    save_pickle(os.path.join(args.save_path, f'Top{args.top_k}_preprocess_train.pkl'), new_train_file)
+    
+    print('wait...', end='\r')
+    new_valid_file =  mk_new_file('valid', validation_file, args.top_k, es, args.index_name)
+    print('make validation dataset!!')
+    save_pickle(os.path.join(args.save_path, f'Top{args.top_k}_preprocess_valid.pkl'), new_valid_file)
+    
+    print('wait...', end='\r')
+    new_test_file =  mk_new_file('test', test_file, args.top_k, es, args.index_name)
+    print('make test dataset!!')    
+    save_pickle(os.path.join(args.save_path, f'Top{args.top_k}_preprocess_test.pkl'), new_test_file)
+    
+    print('complete!!')
+```
+
+## 5️⃣ Add weight
+
+### 1. why
+
+- Elastic search의 top 1 accuracy가 70% 이상으로 성능이 매우 좋았다. 그로 인해 20개의 context를 순서대로 list로 만들어주게 되면 대부분의 question이 0번 index의 context를 정답 context로 가지게 되었다.
+
+- 따라서 inference 시 top 1 context에 해당하는 index가 좀 더 높은 확률을 가질 수 있도록 weight를 추가해주었다.
+
+### 2. code
+
+```python
+class_0 = torch.Tensor([1 if i.item() == 0 else 0 for idx, i in enumerate(top_k_id)])
+w = (torch.sum(sim_scores, dim=1)*1/sim_scores.size()[1]).item()
+sim_scores -= w*class_0.unsqueeze(0).cuda()
+```
+
+## 6️⃣ Retrieval Result
+
+<img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/retrieval_result.PNG">
+
