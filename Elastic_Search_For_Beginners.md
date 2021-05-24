@@ -75,9 +75,11 @@ index_config = {
 ```
 
 ![image](https://user-images.githubusercontent.com/59340911/119265362-663abc00-bc21-11eb-9827-0fdba23c8ac5.png)
+
 elastic search 띄우기에 성공한 경우 위와 같은 메세지 출력됨
 
 ![image](https://user-images.githubusercontent.com/59340911/119265378-705cba80-bc21-11eb-882b-3c2039732ee3.png)
+
 wiki 등록 시 확인되는 출력(8분 정도 소요)
 
 ![image](https://user-images.githubusercontent.com/59340911/119265385-78b4f580-bc21-11eb-8079-e65e649d215e.png)
