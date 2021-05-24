@@ -7,6 +7,7 @@
 - 해당 아이디어를 backbone 네트워크에서 나온 embedding에 적용
 
 <img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/conv1d_model_idea.png" width=700>
+          
 
 useful links :  [**CNN을 사용한 텍스트 분류**](https://ichi.pro/ko/pytorcheseo-cnneul-sayonghan-tegseuteu-bunlyu-18777046640543)
 
