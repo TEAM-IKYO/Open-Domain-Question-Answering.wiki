@@ -7,7 +7,7 @@
 ### ❤️Retriever
 
 - 태양 : BM25 토크나이즈 아무것도 안 한 게 성능 가장 좋았음 (베이스라인 morphs 사용)
-- 익효 : 
+- 익효
   [Elasticsearch Guide 7.12](https://www.notion.so/0503-5be133e395e14734abf39d19c3295bdb#fdf2952e22eb4268a0f7d444f3b09277)
 - 앙상블 시도 → 성능 하락
 - 태양 : 앙상블을 어떻게 ?
@@ -186,6 +186,7 @@
 
 - 논의 사항 없음
 
+
 ### 💙Reader
 
 - 익효 : KorQuAD로 학습 시킨 후 우리 Data로 학습시키는 것 해봤다.
@@ -204,7 +205,7 @@
 #### 익효 :  Elastic Search
 
 - 설치 및 활용방법 설명
--  **Data 전처리** : 개행문자와 특수문자 등 지우기. → 줄바꿈 문자를 구분할 수 있는 방법도 있으면 좋겠다. → [SEP]는 성능이 엄청 떨어진다. DataDict 형태로 재저장함. 
+- **Data 전처리** : 개행문자와 특수문자 등 지우기. → 줄바꿈 문자를 구분할 수 있는 방법도 있으면 좋겠다. → [SEP]는 성능이 엄청 떨어진다. DataDict 형태로 재저장함. 
 - **걱정되는 사항** : backbone name을 model name으로 설정해서 저장하고 있음. koelectra 사용할 때 monologg 디렉토리 형태로 접근함. (tokenizer를 전달해야할 듯)
 
 #### 태양 : Retrieval / Data Masking / 조사버리기
@@ -233,7 +234,6 @@
 ### 💙Reader
 
 - 익효 : Conv Layer 추가, KorQuAD로 학습할 때 더 많이 돌림(3에폭→8에폭), 조사 버리는거 태양님거로 바꿈.
-
   - 태양 : 코드 개선됐으니, 적용해보자. (여러 토크나이저 사용해봄.)
 
 - 현규 : 형태소 분석기별 prediction error rate 비교
@@ -256,17 +256,37 @@
 
 - ***문제시 하고 있는 사항 : 길이에 따라 성능이 달라질 것 같다.***
 
-  확실하지 않은 사항 : -> 짧은 Phasage를 보는게 더 좋은 Logit이 나올까? -> 긴 Phasage를 보는게 더 좋은 Logit이 나올까?
+확실하지 않은 사항 : -> 짧은 Phasage를 보는게 더 좋은 Logit이 나올까? -> 긴 Phasage를 보는게 더 좋은 Logit이 나올까?
 
-  **가설 1. 짧은 Phasage가 좋을 것 같다. -> 정답과 무관한 Noise한 Data들을 무시할 수 있다. -> 짧게 자르는 만큼, 한 Context에 대해서 여러개의 Feature (Sample)로 학습할 수 있다.**
+**가설 1. 짧은 Phasage가 좋을 것 같다. -> 정답과 무관한 Noise한 Data들을 무시할 수 있다. -> 짧게 자르는 만큼, 한 Context에 대해서 여러개의 Feature (Sample)로 학습할 수 있다.**
 
-  **가설 2. 긴 Phasage가 좋을 것 같다. -> 문맥을 파악해야 하는 Task인 만큼, 한 Sample에 포함된 문맥 정보가 중요할 것 같다. -> 한 Context에 대해 적은 Feature에 대한 Logit을 내기 때문에, 더 확실하게 Token을 잡을 수 있을 것 같다.**
+**가설 2. 긴 Phasage가 좋을 것 같다. -> 문맥을 파악해야 하는 Task인 만큼, 한 Sample에 포함된 문맥 정보가 중요할 것 같다. -> 한 Context에 대해 적은 Feature에 대한 Logit을 내기 때문에, 더 확실하게 Token을 잡을 수 있을 것 같다.**
 
-  - 현규님 생각 : -> Retrieval은 관련있는 여러개의 Context를 던져주는게 맞는 것 같다. -> 문장을 자르거나 하는 것은, MRC Train 과정에서 이루어져야 하는 것 같다.
+- 현규님 생각 : -> Retrieval은 관련있는 여러개의 Context를 던져주는게 맞는 것 같다. -> 문장을 자르거나 하는 것은, MRC Train 과정에서 이루어져야 하는 것 같다.
+
   - 태양님 생각 : -> 학습 쪽보다는, Inference할 때, 더 많은 Context에 대해서 추론을 하고자 했음. -> 더 많은 Context에 대해서 다 추론을 돌릴 수 없으니, 관련있는 문장들에 대해서만 하면 어떨까? 하는 아이디어였음.
-  - 종헌님 생각 : -> 짧을 수록 좋을 것 같다. -> Context를 10개 뽑아온다. -> 똑같은 크기로 자른다. (문장단위 등) -> 그리고 또 뽑는다. -> 여기서 뽑힌 Top N으로 학습하고, 추론하자.
+
+- 종헌님 생각 : -> 짧을 수록 좋을 것 같다. -> Context를 10개 뽑아온다. -> 똑같은 크기로 자른다. (문장단위 등) -> 그리고 또 뽑는다. -> 여기서 뽑힌 Top N으로 학습하고, 추론하자.
+
   - 재희님 생각 : -> Elastic Search에서 불필요한 정보를 배제하면 더 좋은 Retrieval을 할 수 있을 것 같았다. -> MRC Task 자체도, 많은 문장을 봐야할 필요가 없을 것 같았다. -> 가설 1이 더 합당하다고 생각한다. -> Elastic Search를 한번만 태우는게 맞는 것 같다.
 
   지금 Retrieval 단계에서 Ground Truth를 Context 단위의 DocID를 쓰는게 아니고, 문장 단위로 Answer word가 있는 Phasage를 GT로 쓰겠다. -> 여기서 Doc stride overlab을 주면 이상해질 수 있다. -> answer의 text를 기반으로 하게 되면, 여러개의 phasage가 오면 ~~ -> 여기서 concat을 하면, MRC의 GT가 망가질 수 있다. -> 그럼 학습할 때는 각각 따로 phasage별로 학습하면 될 것 같다. -> 이쿄 의견은 학습할 때도 Concat을 해도 될 것 같다. -> 태양&종헌 의견, Overlab된 문장이 여러번 Concat된 형태의 sample이 만들어지면 이상해질 거 같다. => 멘토님께 질문 드리기로
 
-  ------
+------
+
+# Day11😊
+
+2021.05.08 (토)
+
+## 대회 토크
+
+### ❤️Retriever
+
+- 종헌 : Dense Embedding할 때 Model을 두 개 올려야하니, Cuda Error가 자꾸 터진다. 일단 2개로 해보고, 안되면 나중에 1개로 바꿔보자.
+
+### 💙Reader
+
+- 익효 : Context Concat하는거가 Public LB나 과적합 등의 문제가 있을까 걱정된다.
+  - 태양 & 현규 : 문제 없을 듯 하다! 10개 이상으로 실험을 해보면 좋을듯!
+
+------
