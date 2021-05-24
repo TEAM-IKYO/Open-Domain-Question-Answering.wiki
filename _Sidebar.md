@@ -4,8 +4,6 @@
 ## 📚 Records  
 [Elastic Search For Beginners](Elastic_Search_For_Beginners)  
 
-[여기는 목차에 보일 제목입니다](여기는_페이지_만들때_쓸_제목)
-
 ## 👩‍👦‍👦 Peer Session
 
 [Week 1](Peer_Session_Week_1)
