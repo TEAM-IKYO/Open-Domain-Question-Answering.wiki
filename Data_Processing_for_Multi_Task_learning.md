@@ -118,3 +118,8 @@ ai_hub_dataset = DatasetDict({'train': Dataset.from_pandas(ai_hub_train_datset, 
 # Dataset Dict 저장하기. 파일 경로 수정 필요.
 save_pickle("/opt/ml/outer_datas/ai_hub_dataset.pkl", ai_hub_dataset)
 ```
+
+## 4. Result
+ * 위와 같이 정제된 Data를 Pre-train에 사용할 수 있었다.
+ * Pre-train의 유무를 기준으로 동일비교 했을 때, 약 5%가량의 성능 차이를 확인할 수 있었다.
+ * 최종 Solution에 사용된 모든 Model은 위 Data로 Pre-train 되었다.
