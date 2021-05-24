@@ -1,4 +1,4 @@
-## Preprocess data
+## 1️⃣ Preprocess data
 
 ### 1. Why
 
@@ -87,7 +87,7 @@ check(new_train_data)
 
 ​                
 
-## Concat data
+## 2️⃣ Concat data
 
 ### 1. Why + requirement
 
@@ -157,7 +157,7 @@ question과 유사한 context K개를 concat한 데이터 생성
 
 ​                   
 
-## wiki split
+## 3️⃣ wiki split
 
 ### 1. Why
 
@@ -233,7 +233,7 @@ for i in range(len(wiki)):
 
 ​                    
 
-## question type data
+## 4️⃣ question type data
 
 ### 1. why + requirement
 
