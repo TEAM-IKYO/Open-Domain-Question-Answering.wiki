@@ -3,8 +3,7 @@
 
 ## 📚 Records  
 ### ◽ Retrieval
-[Elastic Search For Beginners](Elastic_Search_For_Beginners)
-
+[Elastic Search For Beginners](Elastic_Search_For_Beginners)  
 [Dense Retrieval](Dense_Retrieval)
 
 ### ◽ Reader
