@@ -2,11 +2,11 @@
 [Home](Home)
 
 ## 📚 Records  
-#### Retrieval
+### ◽ Retrieval
 [Elastic Search For Beginners](Elastic_Search_For_Beginners)  
-#### Reader
+### ◽ Reader
 [Conv1d Model](Conv1d_Model)  
-#### etc
+### ◽ etc
 [Data Processing](Data_Processing)  
 
 ## 👩‍👦‍👦 Peer Session
