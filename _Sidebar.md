@@ -1,5 +1,5 @@
-## 🥇 About Us
-[TEAM-IKYO](Home)
+## 🏠 Home
+[Home](Home)
 
 ## 📚 Records  
 [Elastic Search For Beginners](Elastic_Search_For_Beginners)
