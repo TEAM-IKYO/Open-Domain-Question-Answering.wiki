@@ -146,7 +146,7 @@ for step, question in enumerate(train_qa):
 
 question과 유사한 context K개를 concat한 데이터 생성
 
-<img src="./image/concat_data.png">
+<img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/concat_data.png">
 
 ​            
 
@@ -162,7 +162,7 @@ question과 유사한 context K개를 concat한 데이터 생성
 
 - trade off였던 retrieval의 성능저하가 크지 않다. (Top 5, 10, 15 기준)
 
-  <img src="./image/wiki_split_tradeoff.png" width=700>
+  <img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/wiki_split_tradeoff.png" width=700>
 
 ​           
 
