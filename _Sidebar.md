@@ -3,16 +3,17 @@
 
 ## 📚 Records  
 ### ◽ Retrieval
-[Elastic Search For Beginners](Elastic_Search_For_Beginners)  
-[Dense Retrieval](Dense_Retrieval)
+- [Elastic Search For Beginners](Elastic_Search_For_Beginners)  
+- [Dense Retrieval](Dense_Retrieval)
 
 ### ◽ Reader
-[Conv1d Model](Conv1d_Model)  
+- [Conv1d Model](Conv1d_Model)
+
 ### ◽ etc
-[Data Processing](Data_Processing)
-[Post Processing](Post_Processing)
-[AI hub data preprocessing](AI_hub_data_preprocessing)  
-[Back Translation](Back_Translation)  
+- [Data Processing](Data_Processing)
+- [Post Processing](Post_Processing)
+- [AI hub data preprocessing](AI_hub_data_preprocessing)  
+- [Back Translation](Back_Translation)  
 
 ## 👩‍👦‍👦 Peer Session
 
