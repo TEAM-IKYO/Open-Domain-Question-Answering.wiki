@@ -1,5 +1,3 @@
-# Query Attention with Conv Model
-
 ## 1. Why
  * 앞서 제시한 Query Attention Model의 성능이 Conv1d Model의 성능을 능가하지 못했다.
  * Query Attention Model은 Embedding을 개선하고자 하였고, Conv1d Model은 Classification을 개선하고자 제시되었다.
