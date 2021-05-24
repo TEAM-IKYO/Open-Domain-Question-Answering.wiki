@@ -1,5 +1,3 @@
-# Query Attention Model
-
 ## 1. Why
  * BERT 기반의 Model은 각각의 Token 간의 Attention을 통해 Encoding한다.
  * 위 과정에서, Input 내의 질문은 Token Level로 의미가 해석되며, Embedding 내에 Implicit하게 포함될 것이라 생각된다.
