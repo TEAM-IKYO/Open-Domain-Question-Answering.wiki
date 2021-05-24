@@ -16,7 +16,7 @@
 - [Post Processing](Post_Processing)
 - [AI hub data preprocessing](AI_hub_data_preprocessing)  
 - [Back Translation](Back_Translation)  
-- [Data Processing for Multi Task Learning](Data Processing_for_Multi_Task_learning)  
+- [Data Processing for Multi Task Learning](Data_Processing_for_Multi_Task_learning)  
 
 ## 👩‍👦‍👦 Peer Session
 
