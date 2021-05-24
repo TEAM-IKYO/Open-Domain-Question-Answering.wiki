@@ -72,11 +72,11 @@ check(new_train_data)
 
 **Before**
 
-<img src="./image/before_preprocess.png">
+<img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/before_preprocess.png">
 
 **after**
 
-<img src="./image/after_preprocess.png">
+<img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/after_preprocess.png">
 
 ​          
 
