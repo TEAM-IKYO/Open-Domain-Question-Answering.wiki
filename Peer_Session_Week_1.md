@@ -104,16 +104,11 @@
 - 추천 시스템과 유사하게 생각할 수 있을 것 같다
   - 질문과 가장 유사성이 높은 문서 top 1 을 찾는 식으로....?
 - Document Embedding
-
   [The Best Document Similarity Algorithm in 2020: A Beginner's Guide](https://towardsdatascience.com/the-best-document-similarity-algorithm-in-2020-a-beginners-guide-a01b9ef8cf05)
-
   TF-IDF가 가장 성능이 좋았다고 한다..
-
 - **doc2vec**
 - **SIF : "A Simple but Tough-to-Beat Baseline for Sentence Embeddings"**
-
   [PrincetonML/SIF](https://github.com/PrincetonML/SIF)
-
   [단순하지만 강력한 Smooth Inverse Frequency 문장 임베딩 기법](https://bab2min.tistory.com/631)
 - **Sentence-BERT**
   [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084)
@@ -210,17 +205,14 @@
 ### 💙Reader
 
 - [End-to-End Open-Domain Question Answering with BERTserini](https://arxiv.org/abs/1902.01718)
-
   - **BERTsirini = BERT + Anserini IR toolkit**
     - Anserini가 머죠 → 오픈소스 retriever toolkit
       [castorini/anserini](https://github.com/castorini/anserini)
       [castorini/anserini-notebooks](https://github.com/castorini/anserini-notebooks)
-
   - Article vs Paragraph vs Sentence
     - 결과적으로 다 비슷한 text 양이 되도록 k를 선택
     - Article → 5, Paragraph → 27, Sentence → 78
     - Paragraph 단위가 가장 성능 좋음
-
 - 익효 : 강의에서 Sentence 단위로 Embedding하는 방법에 대해 얘기해줬는데, 이걸 어떻게 적용해볼 수 있을지 고민이다.
   - 수지 : 이 논문을 기반으로 강의에서 말씀하신 것 같은데, Sentence 단위를 꼭 고려하지는 않아도 될 것 같다.
   - 태양 : 오늘 강의를 듣고 k값이 중요하다고 생각이 들었다.
