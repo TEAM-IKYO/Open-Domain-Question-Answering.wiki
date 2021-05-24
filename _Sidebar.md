@@ -1,8 +1,8 @@
 ## 🥇 About Us
 [TEAM-IKYO](TEAM-IKYO)
 
-## 📚 Records
-[Elastic Search For Beginners](Elastic Search For Beginners)
+## 📚 Records  
+[Elastic Search For Beginners](Elastic_Search_For_Beginners)
 
 ## 👩‍👦‍👦 Peer Session
 
