@@ -6,7 +6,7 @@
 
 - 해당 아이디어를 backbone 네트워크에서 나온 embedding에 적용
 
-<img src="./image/conv1d_model_idea.png" width=700>
+<img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/conv1d_model_idea.png" width=700>
 
 useful links :  [**CNN을 사용한 텍스트 분류**](https://ichi.pro/ko/pytorcheseo-cnneul-sayonghan-tegseuteu-bunlyu-18777046640543)
 
@@ -17,7 +17,7 @@ useful links :  [**CNN을 사용한 텍스트 분류**](https://ichi.pro/ko/pyto
 - backbone network(xlm-roberta-large)에서 나온 embedding을 token기준으로 conv1d layer 통과(kernel size : 1, 3, 5)
 - Conv1d layer를 통과하고 나온 embedding을 concat하여 classification layer에 통과
 
-<img src="./image/conv1d_model_structure.png" width=400>
+<img src="https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/etc/img/conv1d_model_structure.png" width=400>
 
 
 
