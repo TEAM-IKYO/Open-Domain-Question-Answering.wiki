@@ -3,11 +3,11 @@
  > 1. 새로 정의된 Layer들은 초기화 된 Parameter 값을 가지고 있다.
  > 2. Custom Model의 Size가 더 크고 깊은 형태로 구현되어 있다.
  > 3. Multi Task 형태의 Branch를 갖는 Model이 있다.
- * 위와 같은 이유로 인해서, Pre-train에 사용될 Model에 적합한 Data가 필요했다.
+ * 위와 같은 이유로 인해서, Model 형태에 적합하고 Pre-train에 사용할 Dataset이 필요했다.
 
 ## 2. Processing
  * AI Hub에서 제공하는 QA Data를 우리의 목적에 맞게 처리하는 과정이다.
- * Json Parsing 후, Model Input에 적합한 형태로 구성했다.
+ * Json Parsing 후, Model Input에 적합한 Dataset 형태로 구성했다.
 
 ## 3. Code
 ```python
