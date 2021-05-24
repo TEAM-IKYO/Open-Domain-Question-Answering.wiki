@@ -7,7 +7,7 @@
 ### ❤️Retriever
 
 - 태양 : BM25 토크나이즈 아무것도 안 한 게 성능 가장 좋았음 (베이스라인 morphs 사용)
-- 익효
+- 익효 : 
   [Elasticsearch Guide 7.12](https://www.notion.so/0503-5be133e395e14734abf39d19c3295bdb#fdf2952e22eb4268a0f7d444f3b09277)
 - 앙상블 시도 → 성능 하락
 - 태양 : 앙상블을 어떻게 ?
