@@ -9,7 +9,7 @@
 ### ◽ Reader
 - [Conv1d Model](Conv1d_Model)
 
-### ◽ etc
+### ◽ Etc
 - [Data Processing](Data_Processing)
 - [Post Processing](Post_Processing)
 - [AI hub data preprocessing](AI_hub_data_preprocessing)  
