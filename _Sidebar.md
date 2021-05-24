@@ -2,8 +2,7 @@
 [Home](Home)
 
 ## 📚 Records  
-[Elastic Search For Beginners](Elastic_Search_For_Beginners)
-[여기는 목차에 보일 제목입니다](여기는_페이지_만들때_쓸_제목) # 공백이 있으면 안됨! _ 로 채워야 함!
+[Elastic Search For Beginners](Elastic_Search_For_Beginners)  
 
 ## 👩‍👦‍👦 Peer Session
 
