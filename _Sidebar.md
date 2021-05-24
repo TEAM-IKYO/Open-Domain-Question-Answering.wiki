@@ -8,7 +8,7 @@
 [Conv1d Model](Conv1d_Model)  
 ### ◽ etc
 [Data Processing](Data_Processing)  
-[Back Translation](Back Translation)  
+[Back Translation](Back_Translation)  
 
 ## 👩‍👦‍👦 Peer Session
 
