@@ -1,6 +1,6 @@
 ![header](https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=240&section=header&text=Hi,%20Welcome%20to%20TEAM-IKYO's%20WIKI!👋&fontSize=36&animation=fadeIn&fontAlignY=36)
 
-- ✏️ This wiki is ALL ABOUT the things we want to share with people who are interested in our [ODQA repository](https://github.com/TEAM-IKYO/Open-Domain-Question-Answering).
+- ✏️ This wiki is ALL ABOUT everything we want to share with people who are interested in our [ODQA repository](https://github.com/TEAM-IKYO/Open-Domain-Question-Answering).
 - 😆 Every comment, issue, discussion about our wiki is always welcome!
 
 ----
