@@ -3,7 +3,9 @@
 
 ## 📚 Records  
 ### ◽ Retrieval
-[Elastic Search For Beginners](Elastic_Search_For_Beginners)  
+[Elastic Search For Beginners](Elastic_Search_For_Beginners)
+[Dense Retrieval](Dense_Retrieval)
+
 ### ◽ Reader
 [Conv1d Model](Conv1d_Model)  
 ### ◽ etc
