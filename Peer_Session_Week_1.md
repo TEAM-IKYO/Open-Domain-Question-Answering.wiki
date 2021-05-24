@@ -3,19 +3,15 @@
 2021.04.26 (월)
 
 ## Ground Rule
-
 ### Peer Session
 - *35분 전까지 입장 완료*
 - 불참 사유 발생 시 ? 미리 팀 카톡에 알리기
-
 ### Notion
 - ***게시물 올릴때 태그, 작성자 달기\***
 - 태그 자주 쓰이는 요소: `link`, `paper`, `pen`, `pencil`
-
 ### Code Review
 - 코드를 공유할 땐, **코드에 대한 설명(발표)**를 함께! + ***QnA Time\***
 - ***7강까지는 베이스라인 코드에 대한 이해로 다 함께 가기 ⇒ 먼저 가셔도 됩니다...\***
-
 ### Github
 - branch를 씁시다!
 - [지옥에서 온 Git - 수업소개](https://www.youtube.com/watch?v=hFJZwOfme6w&list=PLuHgQVnccGMA8iwZwrGyNXCGy2LAAsTXk) : (생활코딩 지옥에서 온 git)
@@ -45,60 +41,41 @@
 2021.04.28 (수)
 
 ## 대회 토크
-
 - **Mission 1 中 Pre-processing data** : offset mapping과 doc stride
 
 ### ❤️Retriever
 
 - 평가지표가 필요할 것 같다.
-
 - retrieval의 성능을 높이는게 급선무인 것 같다.
-
 - 두 가지 모델을 만들어야 하는데 둘 간의 성능 차이가 있다면 최종적으로 성능이 안 좋아질 위험이 있지 않을까
-
   - Retrieval을 뺄 수 있는 방법은 없을까? → Testset은 해당 정보가 없어서 해당 모델은 필요한 Task인 것 같다.
-
 - Graph에서 배운 내용을 적용할 수 있으면 좋겠다.
-
   - 문서간의 관계를 구축할 수 있지 않을까?
   - GNN을 적용할 수 있지 않을까?
-
 - 추천시스템 적용 여부 고민
-
   - 고민: 질문에 대한 keyword들로 유사도를 구한다고 할 때, top-k를 적용할 수 있을까?
-
 - Retrieval과 MRC를 합쳐서 End To End 형태로 Model을 구성할 수 있지 않을까?
-
   - Retrieval을 Neural Network에 의한 방법으로 개선하면 가능할 것 같다.
   - 사례를 찾아서 적용하면 좋을 것 같다.
-
 - **NDCG**
 
   [정보 검색(Information Retrieval) 평가는 어떻게 하는 것이 좋을까?(2/2)](https://lamttic.github.io/2020/03/20/01.html)
-
 - 재희님의 TF-IDF 강의
-
   - Baseline은 Mecab을 쓰고 있다. 이 부분도 다른 Tokenizer를 쓸 수 있다.
   - 태양님 의견 : Tokenizing 했을 때 1개짜리 단어는 고려하지 않는게 좋다.
-
 - 문서 자체에 대한 Embedding 방법은 없을까?
-
   - Sent2Vec?
   - 문서 하나를 Embedding하는 것은 어떤 의미일까?
   - Stopword와 같은 정보를 빼고 Embedding하는 방법을 사용해도 좋을 것 같다.
   - Context 전체 말고, Sentence 단위로 Embedding하는 방법을 쓰는건 어떨까?
     - Branch 글 추천 대회에서 사용된 방법론을 참고해보자!
-
 - 태양님 의견 : Word2Vec에 대한 TF-IDF를 가중치로 활용해서 Weighted Average하여 Document의 Dense Vector를 구할 수 있을 것 같다.
-
   - 익효님 의견 : 고차원 연산에서 문제가 생길 수 있을 것 같다는 생각이 듦.
   - 재희님 의견 : Word의 Vector에 Scalar 값을 곱하는 Weighted 형태이므로, 고차원 문제는 해결할 수 있을지도
   - 이현규 의견 : Word2Vec이 각 Word에 대한 Vector인 만큼, 문장 전체의 의미를 담기 어려울수도 있다.
   - 수지님 의견 : Doc2Vec이 문서 전체의 의미를 담는 Vector를 얻을 수 있을 것이다.
   - 태양님 의견 : Doc2Vec과 TF-IDF를 Concatenation해서, 활용하는 것도 좋을 것 같다.
-
 - Doc2Vec의 장점
-
   - Dense Vector를 얻을 수 있다.
   - 50차원을 사용했는데, 더 큰 차원을 사용해도 좋을 듯
   - 태양님 의견 : Concatenation을 사용하는 아이디어를 적용하면 좋을 것 같다. Doc2Vec과 Word2Vec 방법 모두를 사용해서 Inference하고 Ensemble의 형태로 사용하면 좋을 것 같다.
@@ -125,9 +102,7 @@
 ### ❤️Retriever
 
 - 추천 시스템과 유사하게 생각할 수 있을 것 같다
-
   - 질문과 가장 유사성이 높은 문서 top 1 을 찾는 식으로....?
-
 - Document Embedding
 
   [The Best Document Similarity Algorithm in 2020: A Beginner's Guide](https://towardsdatascience.com/the-best-document-similarity-algorithm-in-2020-a-beginners-guide-a01b9ef8cf05)
@@ -135,17 +110,13 @@
   TF-IDF가 가장 성능이 좋았다고 한다..
 
 - **doc2vec**
-
 - **SIF : "A Simple but Tough-to-Beat Baseline for Sentence Embeddings"**
 
   [PrincetonML/SIF](https://github.com/PrincetonML/SIF)
 
   [단순하지만 강력한 Smooth Inverse Frequency 문장 임베딩 기법](https://bab2min.tistory.com/631)
-
 - **Sentence-BERT**
-
   [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084)
-
   - BERT랑 RoBERTa가 semantic textual similarity 같은 sentence-pair regression task에서 SOTA 달성!
     - 근데 문장이 둘 다 network에 들어가야 하므로 큰 연산 오버헤드 발생
   - Sentence-BERT
@@ -153,9 +124,7 @@
     - 가장 유사한 쌍을 찾기 위한 시간 65 시간 → 5초로 감소 & 정확도는 그대로 유지
 
 - 다양한 sentence embedding 방법론 비교
-
   https://www.oxinabox.net/publications/White2015SentVecMeaning.pdf
-
 - ***태양님 질문 : 왜 질문과 지문을 Embedding하는 Model을 따로 사용해야 하는가?***
   - 재희님 의견 : 질문과 지문의 길이가 다르기 때문에 다른 모델을 사용하는게 좋은 것 같다. 담고있는 정보의 양(길이)과 뉘앙스도 다른 것 같다
     - 익효님: tokenizing할 때 truncation 넣었냐 문장 중에 제일 긴 token 길이가 3100 → truncation 하게 되면 대부분의 정보가 날라가게 되니까 성능이 안 나온 것이 아닐까.
@@ -179,7 +148,6 @@
   - 태양 : 답 선택 기준을 어떻게? 나머지 후보들은 의미가 없는 건데 마지막에 답으로 나오는 게 확률 값이라고 하면 확률이 가장 높은 걸로 선택하게 되면 좀 위험
   - **(한 걸음 더 간 ) 현규 :  최종 확률 값 \* 유사도로 최종 선택을 하면 되지 않을까?**
   - 종헌 : 길어도 안 잘릴 수 있게 할 수 있을 것 같음 → 나눠서 넣게 되는 경우 문제가 되는 게 다른 애처럼 연산이 되는 건데, 포지셔널 임베딩을 순서대로 넣어주게 되면 여러번 연산을 하게 되도 하나의 문장인 것처럼 연산이 되지 않을까
-
 - 종헌 : 매우 긴 Document를 잘 Embedding하기 위해서 Positional에 관련된 정보를 넣자.
   - 여러 Feature로 나눠서 Embedding을 구하고, 해당 Embedding Vector를 Concatenation한 다음에 Dense Layer를 태우자.
 - 재희 : NER을 통해서 질문의 의도에 대한 정보를 찾고자 한다. 질문의 의도를 분류해보자. Ex) '누구'라는 Keyword가 들어가면, Person에 대한 NER Token을 찾아온다.
@@ -244,21 +212,16 @@
 - [End-to-End Open-Domain Question Answering with BERTserini](https://arxiv.org/abs/1902.01718)
 
   - **BERTsirini = BERT + Anserini IR toolkit**
-
     - Anserini가 머죠 → 오픈소스 retriever toolkit
-
       [castorini/anserini](https://github.com/castorini/anserini)
-
       [castorini/anserini-notebooks](https://github.com/castorini/anserini-notebooks)
 
   - Article vs Paragraph vs Sentence
-
     - 결과적으로 다 비슷한 text 양이 되도록 k를 선택
     - Article → 5, Paragraph → 27, Sentence → 78
     - Paragraph 단위가 가장 성능 좋음
 
 - 익효 : 강의에서 Sentence 단위로 Embedding하는 방법에 대해 얘기해줬는데, 이걸 어떻게 적용해볼 수 있을지 고민이다.
-
   - 수지 : 이 논문을 기반으로 강의에서 말씀하신 것 같은데, Sentence 단위를 꼭 고려하지는 않아도 될 것 같다.
   - 태양 : 오늘 강의를 듣고 k값이 중요하다고 생각이 들었다.
   - 익효 : 여태까지의 방법은 Retriever 성능이 매우 떨어졌기 때문에 고려하고 있었다.
@@ -273,33 +236,19 @@
   - 재희 : Sentence로 나누게 되면, 더 많은 Sample에서 선택을 하는 형태가 될 수 있다. 계층적으로 접근하는 방법을 적용해보면 좋을 것 같다.
   - 익효 : Retriever 단계에서는 전체 Context를 살펴보고, MRC 단계에서는 Sentence로 나누는 방법을 적용해보면 어떨까? 확실히 Retriever 단계에서, Sample이 많아지면 성능이 떨어지는 것처럼 느꼈다.
   - 수지 : Simple and Effective Multi-Paragraph Reading Comprehension 논문을 적용해보면 좋을 것 같다. k는 Random이 아니라 평균과 같은 상수값을 곱하는 형태로 사용한다.
-
 - 익효 : Random Masking을 적용해서 학습하는 아이디어를 또 사용해보는 건 어떨까? => 좋아요!
-
 - 수지 : KLUE에서 영어로 번역했던 분이 Score를 높이셨었는데 이걸 적용해볼 수 있지는 않을까?
-
   - 재희 : 다양한 언어로 번역해서 사용하는 아이디어가 Retrieval 단계에서는 유용할 듯? 번역의 성능은 괜찮을 것 같고, 다만 시간이 조금 걸릴 것 같다.
-
 - 익효 : Test Set에 대한 Prediction을 살펴보면, 굉장히 성능이 떨어져보임. Validation에 대해서는 깔끔해보이는데 왜 차이가 날까?
-
   - 현규 : Retrieval 단계에서 문제가 생겼을 것 같다.
-
   - 익효 : Post Process를 통해서 출력이 잘 됐는지를 검증할 수 있지 않을까?
-
-  - 태양: Output의 형태가 어떻게 되는가?
-
+  - 태양 : Output의 형태가 어떻게 되는가?
   - 재희 : Retrieval의 Score와 MRC의 Logit과 어떻게 연결시킬 것인가에 대한 것에 관심 가져야 할 듯함.
-
   - 태양 : 가중치를 $\mu$로 활용할 수 있을듯?
-
   - 종헌 : $\mu$도 학습할 수 있지 않을까?
-
   - 태양 : $\mu$가 다른 형태에서 앙상블 방식으로 수행하는 것도 방법일 듯하다.
-
   - 종헌 : Text에 대한 Prediction을 Hard Voting할 수 있을듯 이 방법대로 하면, 다른 Document로 부터 나온 Text에 대해 Voting할 수 있을 것 같다.
-
   - 재희 : Logit으로 Soft Voting 하면 되지 않을까?
-
     - ##### Start position, end position으로 voting
 
   ------
