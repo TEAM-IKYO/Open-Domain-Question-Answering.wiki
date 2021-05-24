@@ -1,4 +1,4 @@
-### 0. Install requirements
+### 0️⃣ Install requirements
 
 ```python
 # download elasticsearch
@@ -16,14 +16,14 @@ pip install elasticsearch
 
     [my_stop_dic.txt](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/97406f13-640f-485f-a13c-a016df1d9d21/my_stop_dic.txt)
 
-### 1. preprocess.ipynb 실행
+### 1️⃣ preprocess.ipynb 실행
 
 - new_baseline에 맞도록 파일 경로 수정하여 반영
 - `/opt/ml/input/data/preprocess_wiki.json` 파일을 얻기 위한 과정임😎
 
 [preprocess.ipynb](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c8cfc158-8ce0-43d5-9136-9f18f3210858/preprocess.ipynb)
 
-### 2. 기존 elastic search 실행 여부 확인하여 삭제(optional)
+### 2️⃣ 기존 elastic search 실행 여부 확인하여 삭제(optional)
 
 ```bash
 ps -ef | grep elastic
@@ -33,7 +33,7 @@ kill -9 <PID>
 
 실행 중인 elastic search 죽이기 예시
 
-### 3. es_retrieval.ipynb 실행
+### 3️⃣ es_retrieval.ipynb 실행
 
 만약 **설치 에러가 이유 없이 발생하는 경우 위 2번의 실행 중인 elastic search 삭제 후 노트북 재실행을 권장함** 
 
