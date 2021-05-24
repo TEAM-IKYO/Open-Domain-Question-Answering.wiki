@@ -6,13 +6,13 @@
 
 ## 👩‍👦‍👦 Peer Session
 
-[Week 1](피어세션_w1)
+[Week 1](Peer_Session_Week_1)
 
-[Week 2](피어세션_w2)
+[Week 2](Peer_Session_Week_2)
 
-[Week 3](피어세션_w3)
+[Week 3](Peer_Session_Week_3)
 
-[Week 4](피어세션_w3)
+[Week 4](Peer_Session_Week_4)
 
 
 ## 📑 Reference
