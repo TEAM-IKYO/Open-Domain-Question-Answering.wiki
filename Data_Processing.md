@@ -1,6 +1,11 @@
 ## Preprocess data
 
-### 1. code
+### 1. Why
+
+- MRC + retrieval 모두에서 크게 필요없다고 생각되는 개행문자("\n", "\\\n"), 정답에 포함되어 있지 않는 특수문자, "#"등을 전처리 하고자 하였다.
+- wiki data를 그대로 가져온것이라고 생각 되었고 preprocessing이 필요하다고 판단
+
+### 2. code
 
 ```python
 def preprocess(text):
@@ -68,7 +73,7 @@ check(new_train_data)
 
 ​           
 
-### 2. result
+### 3. result
 
 **Before**
 
