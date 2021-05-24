@@ -8,12 +8,15 @@
 
 ### ◽ Reader
 - [Conv1d Model](Conv1d_Model)
+- [Query Attention Model](Query_Attention_Model)
+- [Query Attention with Conv Model](QAConv_Model)
 
 ### ◽ Etc
 - [Data Processing](Data_Processing)
 - [Post Processing](Post_Processing)
 - [AI hub data preprocessing](AI_hub_data_preprocessing)  
 - [Back Translation](Back_Translation)  
+- [Data Processing for Multi-task Learning](Data Processing_for_Multi-task_learning)
 
 ## 👩‍👦‍👦 Peer Session
 
