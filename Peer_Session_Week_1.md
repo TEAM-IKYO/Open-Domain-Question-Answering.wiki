@@ -1,36 +1,32 @@
-## Day01🍔
+# Day01🍔
 
 2021.04.26 (월)
 
-### Ground Rule
+## Ground Rule
 
-#### *Peer Session*
-
+### Peer Session
 - *35분 전까지 입장 완료*
 - 불참 사유 발생 시 ? 미리 팀 카톡에 알리기
 
-#### *Notion* 
-
+### Notion
 - ***게시물 올릴때 태그, 작성자 달기\***
 - 태그 자주 쓰이는 요소: `link`, `paper`, `pen`, `pencil`
 
-#### *Code Review*
-
+### Code Review
 - 코드를 공유할 땐, **코드에 대한 설명(발표)**를 함께! + ***QnA Time\***
 - ***7강까지는 베이스라인 코드에 대한 이해로 다 함께 가기 ⇒ 먼저 가셔도 됩니다...\***
 
-#### *Github*
-
+### Github
 - branch를 씁시다!
 - [지옥에서 온 Git - 수업소개](https://www.youtube.com/watch?v=hFJZwOfme6w&list=PLuHgQVnccGMA8iwZwrGyNXCGy2LAAsTXk) : (생활코딩 지옥에서 온 git)
 
 ------
 
-## Day02🍟
+# Day02🍟
 
 2021.04.27 (화)
 
-### *Baseline code review*
+## *Baseline code review*
 
 - retrieval이 어떻게 되는 건가
 - loss가 어떻게 구현되어있는 건지 모르겠다..NLL, cross entropy?
@@ -44,15 +40,15 @@
 
 ------
 
-## Day03🍕
+# Day03🍕
 
 2021.04.28 (수)
 
-### 대회 토크
+## 대회 토크
 
 - **Mission 1 中 Pre-processing data** : offset mapping과 doc stride
 
-#### ❤️Retriever
+### ❤️Retriever
 
 - 평가지표가 필요할 것 같다.
 
@@ -107,7 +103,7 @@
   - 50차원을 사용했는데, 더 큰 차원을 사용해도 좋을 듯
   - 태양님 의견 : Concatenation을 사용하는 아이디어를 적용하면 좋을 것 같다. Doc2Vec과 Word2Vec 방법 모두를 사용해서 Inference하고 Ensemble의 형태로 사용하면 좋을 것 같다.
 
-#### 💙Reader
+### 💙Reader
 
 - Post-process 단계에서 조사를 뗄 수 있는 방법도 사용할 수 있을 것 같다.
   - Mecab을 활용해서 조사를 뗄 수 있다!
@@ -120,13 +116,13 @@
 
 ------
 
-## Day04🌭
+# Day04🌭
 
 2021.04.29 (목)
 
-### 대회 토크
+## 대회 토크
 
-#### ❤️Retriever
+### ❤️Retriever
 
 - 추천 시스템과 유사하게 생각할 수 있을 것 같다
 
@@ -177,7 +173,7 @@
 - 언어의 특성을 고려해서 각 POS를 고려하거나, TF-IDF를 사용할 수도 있을 것 같다.
 - PCA 등으로 차원을 축소한 다음에 Sparse Embedding의 약점을 보완할 수 있지 않을까?
 
-#### 💙Reader
+### 💙Reader
 
 - ***재희님 의견 여러 지문에서 MRC를 수행하는 방법은 어떨까?***
   - 태양 : 답 선택 기준을 어떻게? 나머지 후보들은 의미가 없는 건데 마지막에 답으로 나오는 게 확률 값이라고 하면 확률이 가장 높은 걸로 선택하게 되면 좀 위험
@@ -198,13 +194,13 @@
 
 ------
 
-## Day05🍿
+# Day05🍿
 
 2021.04.30 (금)
 
-### 대회 토크
+## 대회 토크
 
-#### ❤️Retriever
+### ❤️Retriever
 
 - 익효 : Elastic Search가 잘 돌아가는 것 같다. Score도 사용하기 편해보인다. 인덱스 기반으로 찾아서 오는 것 같다. type을 바꾸면 Search 방법도 달라지는 것 같다.
 - 종헌 : Dense Embedding의 Measure의 기준을 어떻게 할 지 고민중이었다. Keyword가 얼마나 등장 하는가에 대한 정보를 기준으로 생각하고 있었다.
@@ -243,9 +239,7 @@
   - 태양 : 2개만 놓고 보는게 아니라 연속되는 단어들을 하나의 의미로 파악하는 방법을 의미함. ex) '대통령 포함', '미국 행정부 견제', '국가 기관'
   - 수지 : 국어사전을 사용해서 이 안에서 등장하는 단어라면 위와 같은 아이디어에 활용할 수 있지 않을까?
 
-#### 💙Reader
-
-![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/3c2e8114-cc94-40ae-b219-822d90c44805/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/3c2e8114-cc94-40ae-b219-822d90c44805/Untitled.png)
+### 💙Reader
 
 - [End-to-End Open-Domain Question Answering with BERTserini](https://arxiv.org/abs/1902.01718)
 
@@ -256,12 +250,6 @@
       [castorini/anserini](https://github.com/castorini/anserini)
 
       [castorini/anserini-notebooks](https://github.com/castorini/anserini-notebooks)
-
-  - 리더기를 거친 최종 스코어
-
-    ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b0b5d6e3-37a9-4902-9f69-9bd5063ac6b1/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/b0b5d6e3-37a9-4902-9f69-9bd5063ac6b1/Untitled.png)
-
-    ![https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7b1d6d2e-b4f3-41a4-aef9-991e233ac8c5/Untitled.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/7b1d6d2e-b4f3-41a4-aef9-991e233ac8c5/Untitled.png)
 
   - Article vs Paragraph vs Sentence
 
@@ -295,16 +283,25 @@
 - 익효 : Test Set에 대한 Prediction을 살펴보면, 굉장히 성능이 떨어져보임. Validation에 대해서는 깔끔해보이는데 왜 차이가 날까?
 
   - 현규 : Retrieval 단계에서 문제가 생겼을 것 같다.
+
   - 익효 : Post Process를 통해서 출력이 잘 됐는지를 검증할 수 있지 않을까?
+
   - 태양: Output의 형태가 어떻게 되는가?
+
   - 재희 : Retrieval의 Score와 MRC의 Logit과 어떻게 연결시킬 것인가에 대한 것에 관심 가져야 할 듯함.
+
   - 태양 : 가중치를 $\mu$로 활용할 수 있을듯?
+
   - 종헌 : $\mu$도 학습할 수 있지 않을까?
+
   - 태양 : $\mu$가 다른 형태에서 앙상블 방식으로 수행하는 것도 방법일 듯하다.
+
   - 종헌 : Text에 대한 Prediction을 Hard Voting할 수 있을듯 이 방법대로 하면, 다른 Document로 부터 나온 Text에 대해 Voting할 수 있을 것 같다.
+
   - 재희 : Logit으로 Soft Voting 하면 되지 않을까?
-    - **Start position, end position으로 voting **
+
+    - ##### Start position, end position으로 voting
 
   ------
 
- 
+  
