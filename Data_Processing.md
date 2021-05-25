@@ -237,7 +237,7 @@ for i in range(len(wiki)):
 
 ### 1. why + requirement
 
-- Question Attention model에 사용할 question type이 정의 되어있는 데이터셋 구축
+- Query Attention model에 사용할 question type이 정의 되어있는 데이터셋 구축
 
   [**Query Attention model**](https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/wiki/Query_Attention_Model)
 
