@@ -239,7 +239,7 @@ for i in range(len(wiki)):
 
 - Question Attention model에 사용할 question type이 정의 되어있는 데이터셋 구축
 
-  현규님 링크로 변경 해야함 :  [**Question Attention model**](https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/blob/main/TEAM-IKYO-BOOK/Elastic%20Search%20for%20Beginners.md)
+  [**Query Attention model**](https://github.com/TEAM-IKYO/Open-Domain-Question-Answering/wiki/Query_Attention_Model)
 
 - AI hub data를 이용하여 Question type을 예측하는 model 학습
 
